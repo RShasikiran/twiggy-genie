@@ -85,7 +85,7 @@ def search_restaurants(
     if effective_city and effective_city.lower() != "all":
         q = q.filter(Restaurant.city.ilike(effective_city))
     if cuisine:
-    q = q.filter(Restaurant.cuisine.ilike(f"%{cuisine.strip()}%"))
+        q = q.filter(Restaurant.cuisine.ilike(f"%{cuisine.strip()}%"))
     if only_open:
         q = q.filter(Restaurant.is_open.is_(True))
     if max_price_band is not None:

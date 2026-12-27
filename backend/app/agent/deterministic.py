@@ -881,7 +881,7 @@ async def run_deterministic_agent(
     dish_query = _extract_dish_query(text)
     qty, qty_explicit = _extract_quantity(text)
 
-    # 10A. Specific restaurant lookup
+        # 10A. Specific restaurant lookup
 
     rest_id_match = re.search(r"\b(R\d{3})\b", text.upper())
     rest_search_term = (
@@ -901,14 +901,14 @@ async def run_deterministic_agent(
         restaurant_name = restaurant_name_match.group(1).strip()
 
         name_res = call_tool(
-    "search_restaurants",
-    {
-        "city": "all",
-        "query": restaurant_name,
-        "only_open": False,
-        "limit": 5,
-    },
-)
+            "search_restaurants",
+            {
+                "city": "all",
+                "query": restaurant_name,
+                "only_open": False,
+                "limit": 5,
+            },
+        )
 
         matches = name_res.get("restaurants") or []
 
@@ -1079,15 +1079,14 @@ async def run_deterministic_agent(
     )
 
     if not restaurants and cuisine:
-    return (
-        f"I couldn't find an open **{cuisine}** restaurant in "
-        f"**{city}** matching your requirements. "
-        "Try changing your cuisine preference or delivery city.",
-        ui_cards,
-    )
+        return (
+            f"I couldn't find an open **{cuisine}** restaurant in "
+            f"**{city}** matching your requirements. "
+            "Try changing your cuisine preference or delivery city.",
+            ui_cards,
+        )
 
-if not restaurants:
-    alt_res = call_tool(
+    if not restaurants:
         alt_res = call_tool(
             "search_restaurants",
             {
@@ -1098,7 +1097,6 @@ if not restaurants:
                 "limit": 4,
             },
         )
-
         alt_list = alt_res.get("restaurants") or []
 
         alt_text = ", ".join(
